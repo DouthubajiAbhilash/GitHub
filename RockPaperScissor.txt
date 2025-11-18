@@ -1,0 +1,157 @@
+import java.util.*;
+
+class RockPaperScissor
+{
+    int UserWins = 0;
+    int ComputerWins = 0;
+    int Draws = 0;
+
+    static final int ROCK = 0;
+    static final int PAPER = 1;
+    static final int SCISSOR = 2;
+
+    public void show(int userchoice, int randomchoice)
+    {
+        // printing user choice
+        if (userchoice == ROCK)
+        {
+            System.out.println("The User choosen Rock\n");
+        }
+        else if (userchoice == PAPER)
+        {
+            System.out.println("The User Choosen Paper\n");
+        }
+        else if (userchoice == SCISSOR)
+        {
+            System.out.println("The User Choosen Scissor\n");
+        }
+
+        // printing computer choice
+        if (randomchoice == ROCK)
+        {
+            System.out.println("The Computer choosen Rock\n");
+        }
+        else if (randomchoice == PAPER)
+        {
+            System.out.println("The Computer Choosen Paper\n");
+        }
+        else if (randomchoice == SCISSOR)
+        {
+            System.out.println("The Computer Choosen Scissor\n");
+        }
+    }
+
+    public void DecideTheWinner(int userchoice, int randomchoice, int i)
+    {
+        if (userchoice == randomchoice)
+        {
+            Draws++;
+            System.out.println("The Match has Drawn for the round " + i);
+            return;
+        }
+
+        if (userchoice == ROCK && randomchoice == SCISSOR)
+        {
+            UserWins++;
+            System.out.println("The User Has Won the Match for the round " + i);
+        }
+        else if (userchoice == PAPER && randomchoice == ROCK)
+        {
+            UserWins++;
+            System.out.println("The User Has Won the Match for the round " + i);
+        }
+        else if (userchoice == SCISSOR && randomchoice == PAPER)
+        {
+            UserWins++;
+            System.out.println("The User Has Won the Match for the round " + i);
+        }
+        else
+        {
+            ComputerWins++;
+            System.out.println("The Computer Has Won the Match for the round " + i);
+        }
+    }
+
+    public void finalWinner()
+    {
+        System.out.println("++++++++++++++++++++++++");
+        System.out.println("After All rounds Finished\n");
+
+        System.out.println("The User has won " + UserWins + " rounds");
+        System.out.println("The Computer has won " + ComputerWins + " rounds");
+        System.out.println("Total Drawn are " + Draws + " rounds");
+
+        if (UserWins > ComputerWins)
+        {
+            System.out.println("User has Won the Match\n");
+        }
+        else if (ComputerWins > UserWins)
+        {
+            System.out.println("Computer has Won the Match\n");
+        }
+        else
+        {
+            System.out.println("Neither User Win nor Computer Win\n");
+        }
+    }
+}
+
+public class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        RockPaperScissor obj = new RockPaperScissor();
+
+        System.out.println("****** Welcome to Rock Paper Scissor ******");
+
+        int i = 1;
+
+        while (i <= 5)
+        {
+            System.out.println("============= Round " + i + " ==============");
+            System.out.println("0 - Rock  |  1 - Paper  |  2 - Scissor");
+            System.out.print("Enter your choice: ");
+            System.out.println();
+
+            int UserChoice = -1;
+            int RandomChoice = -1;
+
+            try
+            {
+                UserChoice = sc.nextInt();
+
+                if (UserChoice < 0 || UserChoice > 2)
+                {
+                    System.out.println("Invalid choice! Enter only 0, 1, 2.");
+                    sc.nextLine(); // used to clear the invalid input from the scanner buffer.
+                    continue;
+                }
+
+                System.out.println("Getting the random choice...\n");
+
+                Random random = new Random();
+                RandomChoice = random.nextInt(3);
+
+                obj.show(UserChoice, RandomChoice);
+            }
+            catch (InputMismatchException e)
+            {
+                System.out.println("Invalid input! Please enter only numbers (0, 1, 2).");
+                sc.nextLine(); // used to clear the invalid input from the scanner buffer.
+                continue;
+            }
+            catch (Exception e)
+            {
+                System.out.println("Unexpected error occurred. Try again.");
+                sc.nextLine(); //used to clear the invalid input from the scanner buffer.
+                continue;
+            }
+
+            obj.DecideTheWinner(UserChoice, RandomChoice, i);
+            i++;
+        }
+
+        obj.finalWinner();
+    }
+}
